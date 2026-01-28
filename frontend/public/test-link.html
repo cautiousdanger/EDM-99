@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Download Link</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .link-box {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .link-box code {
+            font-size: 14px;
+            word-break: break-all;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 10px 5px;
+        }
+        .button:hover {
+            opacity: 0.9;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Test Download Link</h1>
+        <p>This page demonstrates how the download link works. Replace <code>YOUR_FILE_ID</code> with your actual file ID.</p>
+        
+        <div class="link-box">
+            <strong>Your Download Link:</strong><br>
+            <code id="downloadLink">http://localhost:5173/download/YOUR_FILE_ID</code>
+        </div>
+
+        <div class="info">
+            <strong>How to use:</strong>
+            <ol>
+                <li>Upload a file at <a href="/admin/upload">/admin/upload</a></li>
+                <li>Copy the generated download link</li>
+                <li>Paste it anywhere: PDF, DOCX, Email, Website, etc.</li>
+                <li>When clicked, it opens a form to collect user details</li>
+                <li>After submission, the file downloads automatically</li>
+            </ol>
+        </div>
+
+        <h3>Test Buttons:</h3>
+        <a href="/download/YOUR_FILE_ID" class="button">Get EDM (Replace YOUR_FILE_ID)</a>
+        
+        <h3>For PDF/DOCX:</h3>
+        <p>In your PDF or DOCX file, create a hyperlink button with text "Get EDM" pointing to:</p>
+        <div class="link-box">
+            <code>http://localhost:5173/download/YOUR_FILE_ID</code>
+        </div>
+    </div>
+
+    <script>
+        // Get file ID from URL if present
+        const urlParams = new URLSearchParams(window.location.search);
+        const fileId = urlParams.get('fileId');
+        if (fileId) {
+            const link = `http://localhost:5173/download/${fileId}`;
+            document.getElementById('downloadLink').textContent = link;
+            document.querySelector('.button').href = `/download/${fileId}`;
+        }
+    </script>
+</body>
+</html>
+
+
